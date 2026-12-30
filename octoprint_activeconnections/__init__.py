@@ -45,6 +45,9 @@ class ActiveconnectionsPlugin(octoprint.plugin.AssetPlugin,
 
     # ~~ TemplatePlugin mixin
 
+    def is_template_autoescaped(self):
+        return True
+
     def get_template_vars(self):
         return {"plugin_version": self._plugin_version}
 
@@ -73,9 +76,9 @@ class ActiveconnectionsPlugin(octoprint.plugin.AssetPlugin,
                 "user": "jneilliii",
                 "repo": "OctoPrint-ActiveConnections",
                 "current": self._plugin_version,
-                "stable_branch": {'name': "Stable", 'branch': "master", 'comittish': ["master"]},
+                "stable_branch": {'name': "Stable", 'branch': "master", 'commitish': ["master"]},
                 "prerelease_branches": [
-                    {'name': "Release Candidate", 'branch': "rc", 'comittish': ["rc", "master"]}
+                    {'name': "Release Candidate", 'branch': "rc", 'commitish': ["rc", "master"]}
                 ],
                 "pip": "https://github.com/jneilliii/OctoPrint-ActiveConnections/archive/{target_version}.zip",
             }
